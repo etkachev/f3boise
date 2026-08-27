@@ -87,6 +87,8 @@ pub async fn create_back_blast_from_external(
     )
     .await;
 
+    let is_update = existing_id.is_ok() && existing_id.as_ref().unwrap().is_some();
+
     let backblast_id = if let Ok(Some(ref id)) = existing_id {
         println!("✅ [Backblast External] Found existing backblast: {}", id);
         id.clone()
@@ -170,7 +172,7 @@ pub async fn create_back_blast_from_external(
     backblast_data.fngs = fngs.clone();
 
     // 8. Save or update backblast in DB
-    let save_result = if existing_id.is_ok() && existing_id.unwrap().is_some() {
+    let save_result = if is_update {
         save_back_blast::update_back_blast(&db_pool, &backblast_id, &backblast_data).await
     } else {
         save_back_blast::save_single(&db_pool, &backblast_data)
@@ -205,14 +207,24 @@ pub async fn create_back_blast_from_external(
         bb_type,
     };
 
-    // 10. Get first Q's Slack ID for posting as that user (or empty for bot)
+    // 10. Only post to Slack for NEW backblasts (not updates)
+    if is_update {
+        println!("⏭️  [Backblast External] Skipping Slack post - backblast already exists (update)");
+        return HttpResponse::Ok().json(ExternalBackBlastResponse {
+            id: backblast_id,
+            success: true,
+            message: "Backblast updated successfully (Slack message not changed)".to_string(),
+        });
+    }
+
+    // 12. Get first Q's Slack ID for posting as that user (or empty for bot)
     let action_user_id = payload
         .q_slack_ids
         .first()
         .map(|id| id.as_str())
         .unwrap_or("");
 
-    // 11. Post to Slack using existing utility (formats Slack IDs as mentions)
+    // 13. Post to Slack using existing utility (formats Slack IDs as mentions)
     println!(
         "🚀 [Backblast External] Posting to Slack channel: {} as user: {}",
         ao.channel_id(),
@@ -246,7 +258,7 @@ pub async fn create_back_blast_from_external(
         }
     };
 
-    // 12. Store message timestamp for future edits
+    // 14. Store message timestamp for future edits
     if let Some(ts) = ts {
         if let Err(e) = save_back_blast::update_back_blast_ts(&db_pool, &backblast_id, ts).await {
             eprintln!("Failed to update backblast ts: {}", e);
