@@ -122,7 +122,7 @@ pub async fn receive_hc_from_f3(
     };
 
     // Rebuild and update the Slack message
-    match update_preblast_message(&web_state, &preblast_data, &ts, &hc_users).await {
+    match update_preblast_message(&db_pool, &web_state, &preblast_data, &ts, &hc_users).await {
         Ok(_) => {
             println!("✅ [HC] Updated Slack message with new HC list");
             HttpResponse::Ok().json(HcResponse {
@@ -143,11 +143,13 @@ pub async fn receive_hc_from_f3(
 
 /// Rebuild and update the preblast Slack message with current HCs
 async fn update_preblast_message(
+    db_pool: &PgPool,
     web_state: &MutableWebState,
     preblast_data: &crate::db::queries::pre_blasts::PreBlastJsonFullData,
     ts: &str,
     hc_users: &[String],
 ) -> Result<(), Box<dyn std::error::Error>> {
+    use crate::db::queries::users::get_user_name_map;
     use crate::slack_api::block_kit::BlockBuilder;
     use crate::slack_api::chat::update_message::request::UpdateMessageRequest;
     use crate::web_api_routes::interactive_events::interaction_types::InteractionTypes;
@@ -163,8 +165,22 @@ async fn update_preblast_message(
         _ => format!("*Where*: <#{}>", preblast_data.channel_id),
     };
 
-    // Build Q list
-    let qs_list = preblast_data.qs.join(" ");
+    // Build Q list with Slack mentions
+    // Get name -> slack_id mapping (keys are lowercase)
+    let name_to_slack_id = get_user_name_map(db_pool).await.unwrap_or_default();
+
+    let mut qs_display = Vec::new();
+    for q_name in &preblast_data.qs {
+        // Look up Slack ID by lowercase name
+        if let Some(slack_id) = name_to_slack_id.get(&q_name.to_lowercase()) {
+            qs_display.push(format!("<@{}>", slack_id));
+        } else {
+            // Fallback to plain text if no Slack ID found
+            qs_display.push(q_name.clone());
+        }
+    }
+
+    let qs_list = qs_display.join(" ");
 
     // Build equipment list
     let equipment_list = match &preblast_data.equipment {
