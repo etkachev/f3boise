@@ -28,8 +28,15 @@ impl From<&BackBlastData> for BackBlastDbEntry {
         q.sort();
         pax.sort();
         fngs.sort();
+
+        // Use existing ID if set (from external sources), otherwise generate new UUID
+        let id = data.id
+            .as_ref()
+            .and_then(|s| Uuid::parse_str(s).ok())
+            .unwrap_or_else(Uuid::new_v4);
+
         BackBlastDbEntry {
-            id: Uuid::new_v4(),
+            id,
             ao: data.ao.to_string(),
             date: data.date,
             q: q.join(","),
