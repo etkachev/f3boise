@@ -366,7 +366,7 @@ impl AO {
             AO::WarHorse => Some("7999 Cherry Ln, Nampa, ID 83687"),
             AO::Bellagio => Some("Kleiner Park Loop, Meridian, ID 83642"),
             AO::Gem => Some("3423 N Meridian Rd, Meridian, ID 83642"),
-            AO::IronMountain => Some("75 Marjorie Ave, Middleton, ID 83644"),
+            AO::IronMountain => Some("4700 Skyway St, Caldwell, ID  83605"),
             AO::Rebel => Some("3801 E Hill Park Street, Meridian, ID 83642"),
             AO::Tower => Some("2121 E Lake Hazel Rd, Meridian, ID 83642"),
             AO::CamelsBack => Some("1200 Heron St, Boise, ID 83702"),
@@ -720,7 +720,7 @@ pub mod const_names {
     pub const REBEL_GOOGLE_MAPS: &str = "https://goo.gl/maps/ndw7v3WpFZqfijfZ7";
     pub const IRON_MOUNTAIN: &str = "iron-mountain";
     pub const IRON_MOUNTAIN_CHANNEL_ID: &str = "C03TZTTHDPZ";
-    pub const IRON_MOUNTAIN_GOOGLE_MAPS: &str = "https://goo.gl/maps/V3ubQNeSkm8KhGx46";
+    pub const IRON_MOUNTAIN_GOOGLE_MAPS: &str = "https://maps.app.goo.gl/XGHkCKFKWcKLn9s36";
     pub const RUCKERSHIP_WEST: &str = "ruckership-west";
     pub const RUCKERSHIP_WEST_CHANNEL_ID: &str = "C03V46DGXMW";
     pub const RUCKERSHIP_EAST: &str = "ruckership-east";
