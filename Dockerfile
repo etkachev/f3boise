@@ -1,5 +1,5 @@
 # Builder stage
-FROM lukemathwalker/cargo-chef:latest-rust-1.88.0-bullseye AS chef
+FROM lukemathwalker/cargo-chef:latest-rust-1.88.0-bookworm AS chef
 
 # Let's switch our working directory to `app` (equivalent to `cd app`)
 # The `app` folder will be created for us by Docker in case it does not
@@ -28,7 +28,7 @@ ENV SQLX_OFFLINE true
 RUN cargo build --release --bin f3webapi
 
 # Runtime stage
-FROM debian:bullseye AS runtime
+FROM debian:bookworm-slim AS runtime
 WORKDIR /app
 # Install OpenSSL - it is dynamically linked by some of our dependencies
 # Install ca-certificates - it is needed to verify TLS certificates

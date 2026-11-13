@@ -131,7 +131,7 @@ impl AO {
             AO::FirstF => HashSet::new(),
             AO::CamelsBack => HashSet::from([Weekday::Wed, Weekday::Fri]),
             AO::Coop => HashSet::from([Weekday::Mon, Weekday::Fri]),
-            AO::GooseDynasty => HashSet::from([Weekday::Mon, Weekday::Wed, Weekday::Fri]),
+            AO::GooseDynasty => HashSet::from([Weekday::Mon, Weekday::Fri]),
             AO::DarkStride => HashSet::from([Weekday::Tue, Weekday::Sat]),
             AO::Interceptor => HashSet::from([Weekday::Mon, Weekday::Wed, Weekday::Fri]),
             AO::DuckHunt => HashSet::from([Weekday::Mon, Weekday::Wed, Weekday::Fri]),
