@@ -31,7 +31,7 @@ pub enum AO {
     Sentinels,
     EmmettGemIsland,
     TheEdge,
-    OtbCynthiaMann,
+    IronMann,
     OtbLibertyPark,
     OtbGordonHarrisPark,
     OtbRuckershipCanyon,
@@ -138,7 +138,7 @@ impl AO {
             AO::Sentinels => HashSet::from([Weekday::Mon, Weekday::Wed]),
             AO::EmmettGemIsland => HashSet::from([Weekday::Wed]),
             AO::TheEdge => HashSet::from([Weekday::Mon, Weekday::Wed, Weekday::Sat]),
-            AO::OtbCynthiaMann => HashSet::from([Weekday::Thu]),
+            AO::IronMann => HashSet::from([Weekday::Thu]),
             AO::OtbLibertyPark => HashSet::from([Weekday::Sat]),
             AO::OtbGordonHarrisPark => HashSet::from([Weekday::Tue, Weekday::Sat]),
             AO::OtbRuckershipCanyon => HashSet::from([Weekday::Fri]),
@@ -176,7 +176,7 @@ impl AO {
             AO::Sentinels => "Sentinels",
             AO::EmmettGemIsland => "Emmett Gem Island",
             AO::TheEdge => "The Edge",
-            AO::OtbCynthiaMann => "Cynthia Mann",
+            AO::IronMann => "Iron Mann",
             AO::OtbLibertyPark => "Liberty Park",
             AO::OtbGordonHarrisPark => "Gordon Harris Park",
             AO::OtbRuckershipCanyon => "Ruckership Canyon",
@@ -298,7 +298,7 @@ impl AO {
             AO::Sentinels => AoType::Bootcamp,
             AO::EmmettGemIsland => AoType::Bootcamp,
             AO::TheEdge => AoType::Bootcamp,
-            AO::OtbCynthiaMann => AoType::Bootcamp,
+            AO::IronMann => AoType::Bootcamp,
             AO::OtbLibertyPark => AoType::Bootcamp,
             AO::OtbGordonHarrisPark => AoType::Bootcamp,
             AO::OtbRuckershipCanyon => AoType::Rucking,
@@ -342,7 +342,7 @@ impl AO {
             AO::Sentinels => const_names::SENTINELS_CHANNEL_ID,
             AO::EmmettGemIsland => const_names::EMMETT_GEM_ISLAND_CHANNEL_ID,
             AO::TheEdge => const_names::THE_EDGE_CHANNEL_ID,
-            AO::OtbCynthiaMann => const_names::CYNTHIA_MANN_CHANNEL_ID,
+            AO::IronMann => const_names::IRON_MANN_CHANNEL_ID,
             AO::OtbLibertyPark => const_names::OTB_LIBERTY_PARK_CHANNEL_ID,
             AO::OtbGordonHarrisPark => const_names::OTB_GORDON_HARRIS_PARK_CHANNEL_ID,
             AO::OtbRuckershipCanyon => const_names::RUCKERSHIP_CANYON_CHANNEL_ID,
@@ -377,7 +377,7 @@ impl AO {
             AO::Sentinels => Some("MGM7+F7, Star, ID 83669"),
             AO::EmmettGemIsland => Some("VFGV+CJP Emmett, ID 83617"),
             AO::TheEdge => Some("501 S Iowa Ave, Fruitland, ID 83619"),
-            AO::OtbCynthiaMann => Some("5401 W Castle Dr, Boise, ID 83703"),
+            AO::IronMann => Some("5401 W Castle Dr, Boise, ID 83703"),
             AO::OtbLibertyPark => Some("600 Constitution Way, Nampa, ID 83687"),
             AO::OtbGordonHarrisPark => Some("2388 E Three Bars Dr, Meridian, ID 83642"),
             AO::DuckHunt => Some("15203 S Tenth Ave, Caldwell, ID  83607"),
@@ -417,7 +417,7 @@ impl AO {
             AO::Sentinels => Some(const_names::SENTINELS_GOOGLE_MAPS),
             AO::EmmettGemIsland => Some(const_names::EMMETT_GEM_ISLAND_GOOGLE_MAPS),
             AO::TheEdge => Some(const_names::THE_EDGE_GOOGLE_MAPS),
-            AO::OtbCynthiaMann => Some(const_names::CYNTHIA_MANN_GOOGLE_MAPS),
+            AO::IronMann => Some(const_names::IRON_MANN_GOOGLE_MAPS),
             AO::OtbLibertyPark => Some(const_names::OTB_LIBERTY_PARK_GOOGLE_MAPS),
             AO::OtbGordonHarrisPark => Some(const_names::OTB_GORDON_HARRIS_PARK_GOOGLE_MAPS),
             AO::DuckHunt => Some(const_names::DUCK_HUNT_GOOGLE_MAPS),
@@ -469,7 +469,7 @@ impl AO {
             const_names::SENTINELS_CHANNEL_ID => AO::Sentinels,
             const_names::EMMETT_GEM_ISLAND_CHANNEL_ID => AO::EmmettGemIsland,
             const_names::THE_EDGE_CHANNEL_ID => AO::TheEdge,
-            const_names::CYNTHIA_MANN_CHANNEL_ID => AO::OtbCynthiaMann,
+            const_names::IRON_MANN_CHANNEL_ID => AO::IronMann,
             const_names::OTB_LIBERTY_PARK_CHANNEL_ID => AO::OtbLibertyPark,
             const_names::OTB_GORDON_HARRIS_PARK_CHANNEL_ID => AO::OtbGordonHarrisPark,
             const_names::DUCK_HUNT_CHANNEL_ID => AO::DuckHunt,
@@ -511,7 +511,7 @@ impl Clone for AO {
             AO::Sentinels => AO::Sentinels,
             AO::EmmettGemIsland => AO::EmmettGemIsland,
             AO::TheEdge => AO::TheEdge,
-            AO::OtbCynthiaMann => AO::OtbCynthiaMann,
+            AO::IronMann => AO::IronMann,
             AO::OtbLibertyPark => AO::OtbLibertyPark,
             AO::OtbGordonHarrisPark => AO::OtbGordonHarrisPark,
             AO::OtbRuckershipCanyon => AO::OtbRuckershipCanyon,
@@ -551,7 +551,7 @@ impl Display for AO {
             AO::Sentinels => const_names::SENTINELS,
             AO::EmmettGemIsland => const_names::EMMETT_GEM_ISLAND,
             AO::TheEdge => const_names::THE_EDGE,
-            AO::OtbCynthiaMann => const_names::CYNTHIA_MANN,
+            AO::IronMann => const_names::IRON_MANN,
             AO::OtbLibertyPark => const_names::OTB_LIBERTY_PARK,
             AO::OtbGordonHarrisPark => const_names::OTB_GORDON_HARRIS_PARK,
             AO::OtbRuckershipCanyon => const_names::RUCKERSHIP_CANYON,
@@ -605,7 +605,7 @@ impl From<String> for AO {
             const_names::SENTINELS => AO::Sentinels,
             const_names::EMMETT_GEM_ISLAND => AO::EmmettGemIsland,
             const_names::THE_EDGE => AO::TheEdge,
-            const_names::CYNTHIA_MANN => AO::OtbCynthiaMann,
+            const_names::IRON_MANN => AO::IronMann,
             const_names::OTB_LIBERTY_PARK => AO::OtbLibertyPark,
             const_names::OTB_GORDON_HARRIS_PARK => AO::OtbGordonHarrisPark,
             const_names::RUCKERSHIP_CANYON => AO::OtbRuckershipCanyon,
@@ -658,7 +658,7 @@ fn channel_to_ao_mapper(channel: &PublicChannels) -> AO {
         PublicChannels::Sentinels => AO::Sentinels,
         PublicChannels::EmmettGemIsland => AO::EmmettGemIsland,
         PublicChannels::TheEdge => AO::TheEdge,
-        PublicChannels::OtbCynthiaMann => AO::OtbCynthiaMann,
+        PublicChannels::IronMann => AO::IronMann,
         PublicChannels::OtbLibertyPark => AO::OtbLibertyPark,
         PublicChannels::OtbGordonHarrisPark => AO::OtbGordonHarrisPark,
         PublicChannels::DuckHunt => AO::DuckHunt,
@@ -777,9 +777,9 @@ pub mod const_names {
     pub const THE_EDGE_CHANNEL_ID: &str = "C09GCA1QHFB";
     pub const THE_EDGE_GOOGLE_MAPS: &str = "https://maps.app.goo.gl/78ZNXUUz91YsbhTh6";
 
-    pub const CYNTHIA_MANN: &str = "otb-cynthia-mann";
-    pub const CYNTHIA_MANN_CHANNEL_ID: &str = "C09Q3HXVC1M";
-    pub const CYNTHIA_MANN_GOOGLE_MAPS: &str = "https://maps.app.goo.gl/t915cygiLdqCr98v8";
+    pub const IRON_MANN: &str = "iron-mann";
+    pub const IRON_MANN_CHANNEL_ID: &str = "C09Q3HXVC1M";
+    pub const IRON_MANN_GOOGLE_MAPS: &str = "https://maps.app.goo.gl/t915cygiLdqCr98v8";
 
     pub const OTB_LIBERTY_PARK: &str = "otb-liberty-park";
     pub const OTB_LIBERTY_PARK_CHANNEL_ID: &str = "C0A0Z9PB6TE";
@@ -840,7 +840,7 @@ pub mod const_names {
         AO::SundayRuck,
         AO::OtbRuckershipCanyon,
         AO::Rafo,
-        AO::OtbCynthiaMann,
+        AO::IronMann,
         AO::OtbLibertyPark,
         // AO::OtbGordonHarrisPark,
     ];
