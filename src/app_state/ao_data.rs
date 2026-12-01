@@ -125,7 +125,7 @@ impl AO {
             AO::Rise => HashSet::from([Weekday::Mon, Weekday::Wed, Weekday::Sat]),
             AO::WarHorse => HashSet::from([Weekday::Mon, Weekday::Thu]),
             AO::Bellagio => HashSet::from([Weekday::Tue, Weekday::Thu, Weekday::Sat]),
-            AO::Tower => HashSet::from([Weekday::Tue, Weekday::Thu, Weekday::Sat]),
+            AO::Tower => HashSet::from([Weekday::Tue, Weekday::Sat]),
             AO::BlackDiamond => HashSet::from([Weekday::Wed]),
             AO::BlackOps => HashSet::new(),
             AO::FirstF => HashSet::new(),
