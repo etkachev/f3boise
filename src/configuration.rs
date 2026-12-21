@@ -35,7 +35,7 @@ impl DatabaseSettings {
         let ssl_mode = if self.require_ssl {
             PgSslMode::Require
         } else {
-            PgSslMode::Prefer
+            PgSslMode::Disable
         };
         PgConnectOptions::new()
             .host(&self.host)
